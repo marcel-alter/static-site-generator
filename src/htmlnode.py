@@ -26,8 +26,8 @@ class LeafNode(HTMLNode):
     def __init__(self, tag, value, props=""):
         super().__init__(tag=tag, value=value, children=None, props=props)
 
-    #def __repr__(self):
-        #return f"LeafNode Tag: {self.tag}, Value: {self.value}, Props: {self.props}"
+    def __repr__(self):
+        return f"LeafNode Tag: {self.tag}, Value: {self.value}, Props: {self.props}"
 
 
     def to_html(self):
@@ -99,6 +99,6 @@ test_node = HTMLNode(tag="test_node",value="dreams", children="not_yet", props=t
 test_leaf = LeafNode("b","bold!", test_prop)
 test_parent = ParentNode("p",[test_leaf,node], props={"parent": "prop"})
 test_textnode = TextNode("This is a text node", TextType.LINK, "www.youtube.com")
-print("TESTING: text to html")
-print(text_node_to_html_node(test_textnode).to_html())
+#print("TESTING: text to html")
+#print(text_node_to_html_node(test_textnode).to_html())
 #print(node.to_html())

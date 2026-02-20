@@ -22,7 +22,6 @@ class TestTextNode(unittest.TestCase):
     def test_3(self):
         node = TextNode("This is a text node", TextType.BOLD)
         node2 = TextNode("This is a text node", TextType.BOLD, "www.bootdev.com")
-        print("\nnode 1 url:", node.url, "\nnode 2 url:", node2.url)
         self.assertNotEqual(node, node2)
 
 

@@ -2,7 +2,6 @@ import unittest
 
 from htmlnode import ParentNode, LeafNode, HTMLNode
 
-print("Testing ParentNode")
 class TestHTMLNode(unittest.TestCase):
     def test_to_html_props(self):
         node = HTMLNode(
