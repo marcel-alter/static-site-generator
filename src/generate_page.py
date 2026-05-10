@@ -22,7 +22,7 @@ def generate_page(from_path, template_path, dest_path):
         new_content2 = re.sub(r"\{\{\s*Title\s*\}\}", html_title, new_content)
         dest_file.write(new_content2)
          
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
     if not os.path.exists(dir_path_content):
         raise Exception("from_path does not exist!")
     if not os.path.exists(template_path):
@@ -45,11 +45,13 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
                 html_title = extract_title(from_content)
 
                 new_content = re.sub(r"\{\{\s*Content\s*\}\}", html_string, template_content)
-                new_content2 = re.sub(r"\{\{\s*Title\s*\}\}", html_title, new_content)
-                dest_file.write(new_content2)
+                new_content = re.sub(r"\{\{\s*Title\s*\}\}", html_title, new_content)
+                new_content = new_content.replace('href="/', f'href="{basepath}')
+                new_content = new_content.replace('src="/', f'src="{basepath}')
+                dest_file.write(new_content)
 
         elif os.path.isdir(content_path):
-            generate_pages_recursive(content_path, template_path, dest_path)
+            generate_pages_recursive(content_path, template_path, dest_path, basepath)
     
 #TEST ZONE ▼▼▼▼▼▼▼▼▼↓↓↓↓↓↓↓↓↓↓
 
