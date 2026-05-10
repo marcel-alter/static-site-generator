@@ -1,11 +1,16 @@
 from textnode import TextNode, TextType
-#import textnode
+from copy_static import copy_static
+from generate_page import generate_pages_recursive
 
-print("Hello World")
+
 
 def main():
-    test = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(test) 
+    copy_static("static", "public")
+    generate_pages_recursive("content/", "template.html", "public/")
 
 
-main()
+
+if __name__ == "__main__":
+    
+    print("Starting Static Site Generator!")
+    main()

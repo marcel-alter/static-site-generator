@@ -10,6 +10,17 @@ def extract_markdown_links(text):
     matches = re.findall(r"\[(.*?)\]" r"\((.*?)\)", text)
     return matches
 
+def extract_title(markdown):
+    title_line = markdown.split("\n")[0]
+    if title_line[0] != "#":
+        raise Exception("ERROR: Title must begin with #")
+    count = 0
+    for ch in title_line:
+        if ch == "#":
+            count += 1
+        else:
+            return title_line[count:].strip()
+
 
 #TEST ZONE ↓↓↓↓↓↓↓
 

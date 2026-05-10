@@ -31,7 +31,7 @@ class LeafNode(HTMLNode):
 
 
     def to_html(self):
-        if not self.value:
+        if self.value is None:
             raise ValueError("LeafNodes must have a value!")
         if self.tag:
             return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
@@ -46,7 +46,7 @@ class ParentNode(HTMLNode):
         super().__init__(tag=tag, value=None, children=children, props=props)
 
     def __repr__(self):
-        return f"ParentNode Tag: {self.tag},Children: {self.children}, Props: {self.props}"
+        return f"ParentNode Tag: {self.tag},{len(self.children)} Children: {self.children}, Props: {self.props}"
 
     def to_html(self):
         if not self.tag:
